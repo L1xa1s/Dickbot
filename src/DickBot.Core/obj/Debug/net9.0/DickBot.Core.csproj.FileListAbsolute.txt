@@ -1,0 +1,11 @@
+D:\Pet-projects\DickBot\src\DickBot.Core\bin\Debug\net9.0\DickBot.Core.deps.json
+D:\Pet-projects\DickBot\src\DickBot.Core\bin\Debug\net9.0\DickBot.Core.dll
+D:\Pet-projects\DickBot\src\DickBot.Core\bin\Debug\net9.0\DickBot.Core.pdb
+D:\Pet-projects\DickBot\src\DickBot.Core\obj\Debug\net9.0\DickBot.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Pet-projects\DickBot\src\DickBot.Core\obj\Debug\net9.0\DickBot.Core.AssemblyInfoInputs.cache
+D:\Pet-projects\DickBot\src\DickBot.Core\obj\Debug\net9.0\DickBot.Core.AssemblyInfo.cs
+D:\Pet-projects\DickBot\src\DickBot.Core\obj\Debug\net9.0\DickBot.Core.csproj.CoreCompileInputs.cache
+D:\Pet-projects\DickBot\src\DickBot.Core\obj\Debug\net9.0\DickBot.Core.dll
+D:\Pet-projects\DickBot\src\DickBot.Core\obj\Debug\net9.0\refint\DickBot.Core.dll
+D:\Pet-projects\DickBot\src\DickBot.Core\obj\Debug\net9.0\DickBot.Core.pdb
+D:\Pet-projects\DickBot\src\DickBot.Core\obj\Debug\net9.0\ref\DickBot.Core.dll

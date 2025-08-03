@@ -97,6 +97,9 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
+              "D:\\Pet-projects\\DickBot\\src\\DickBot.Core\\DickBot.Core.csproj": {
+                "projectPath": "D:\\Pet-projects\\DickBot\\src\\DickBot.Core\\DickBot.Core.csproj"
+              },
               "D:\\Pet-projects\\DickBot\\src\\DickBot.UseCases\\DickBot.UseCases.csproj": {
                 "projectPath": "D:\\Pet-projects\\DickBot\\src\\DickBot.UseCases\\DickBot.UseCases.csproj"
               }
@@ -118,75 +121,12 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
-          "imports": [
-            "net461",
-            "net462",
-            "net47",
-            "net471",
-            "net472",
-            "net48",
-            "net481"
-          ],
-          "assetTargetFallback": true,
-          "warn": true,
-          "frameworkReferences": {
-            "Microsoft.NETCore.App": {
-              "privateAssets": "all"
+          "dependencies": {
+            "Telegram.Bot": {
+              "target": "Package",
+              "version": "[22.6.0, )"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301/PortableRuntimeIdentifierGraph.json"
-        }
-      }
-    },
-    "D:\\Pet-projects\\DickBot\\src\\DickBot.Persistence\\DickBot.Persistence.csproj": {
-      "version": "1.0.0",
-      "restore": {
-        "projectUniqueName": "D:\\Pet-projects\\DickBot\\src\\DickBot.Persistence\\DickBot.Persistence.csproj",
-        "projectName": "DickBot.Persistence",
-        "projectPath": "D:\\Pet-projects\\DickBot\\src\\DickBot.Persistence\\DickBot.Persistence.csproj",
-        "packagesPath": "C:\\Users\\Андрей\\.nuget\\packages\\",
-        "outputPath": "D:\\Pet-projects\\DickBot\\src\\DickBot.Persistence\\obj\\",
-        "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
-        "configFilePaths": [
-          "C:\\Users\\Андрей\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
-        ],
-        "originalTargetFrameworks": [
-          "net9.0"
-        ],
-        "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "https://api.nuget.org/v3/index.json": {}
-        },
-        "frameworks": {
-          "net9.0": {
-            "targetAlias": "net9.0",
-            "projectReferences": {
-              "D:\\Pet-projects\\DickBot\\src\\DickBot.Core\\DickBot.Core.csproj": {
-                "projectPath": "D:\\Pet-projects\\DickBot\\src\\DickBot.Core\\DickBot.Core.csproj"
-              }
-            }
-          }
-        },
-        "warningProperties": {
-          "warnAsError": [
-            "NU1605"
-          ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
-        },
-        "SdkAnalysisLevel": "9.0.300"
-      },
-      "frameworks": {
-        "net9.0": {
-          "targetAlias": "net9.0",
           "imports": [
             "net461",
             "net462",
@@ -310,9 +250,6 @@
               "D:\\Pet-projects\\DickBot\\src\\DickBot.Infrastructure\\DickBot.Infrastructure.csproj": {
                 "projectPath": "D:\\Pet-projects\\DickBot\\src\\DickBot.Infrastructure\\DickBot.Infrastructure.csproj"
               },
-              "D:\\Pet-projects\\DickBot\\src\\DickBot.Persistence\\DickBot.Persistence.csproj": {
-                "projectPath": "D:\\Pet-projects\\DickBot\\src\\DickBot.Persistence\\DickBot.Persistence.csproj"
-              },
               "D:\\Pet-projects\\DickBot\\src\\DickBot.UseCases\\DickBot.UseCases.csproj": {
                 "projectPath": "D:\\Pet-projects\\DickBot\\src\\DickBot.UseCases\\DickBot.UseCases.csproj"
               }
@@ -338,6 +275,10 @@
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
               "version": "[9.0.6, )"
+            },
+            "Telegram.Bot": {
+              "target": "Package",
+              "version": "[22.6.0, )"
             }
           },
           "imports": [

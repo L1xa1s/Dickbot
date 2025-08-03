@@ -1,0 +1,15 @@
+D:\Pet-projects\DickBot\src\DickBot.UseCases\bin\Debug\net9.0\DickBot.UseCases.deps.json
+D:\Pet-projects\DickBot\src\DickBot.UseCases\bin\Debug\net9.0\DickBot.UseCases.dll
+D:\Pet-projects\DickBot\src\DickBot.UseCases\bin\Debug\net9.0\DickBot.UseCases.pdb
+D:\Pet-projects\DickBot\src\DickBot.UseCases\bin\Debug\net9.0\DickBot.Core.dll
+D:\Pet-projects\DickBot\src\DickBot.UseCases\bin\Debug\net9.0\DickBot.Core.pdb
+D:\Pet-projects\DickBot\src\DickBot.UseCases\obj\Debug\net9.0\DickBot.UseCases.csproj.AssemblyReference.cache
+D:\Pet-projects\DickBot\src\DickBot.UseCases\obj\Debug\net9.0\DickBot.UseCases.GeneratedMSBuildEditorConfig.editorconfig
+D:\Pet-projects\DickBot\src\DickBot.UseCases\obj\Debug\net9.0\DickBot.UseCases.AssemblyInfoInputs.cache
+D:\Pet-projects\DickBot\src\DickBot.UseCases\obj\Debug\net9.0\DickBot.UseCases.AssemblyInfo.cs
+D:\Pet-projects\DickBot\src\DickBot.UseCases\obj\Debug\net9.0\DickBot.UseCases.csproj.CoreCompileInputs.cache
+D:\Pet-projects\DickBot\src\DickBot.UseCases\obj\Debug\net9.0\DickBot..DB103BE3.Up2Date
+D:\Pet-projects\DickBot\src\DickBot.UseCases\obj\Debug\net9.0\DickBot.UseCases.dll
+D:\Pet-projects\DickBot\src\DickBot.UseCases\obj\Debug\net9.0\refint\DickBot.UseCases.dll
+D:\Pet-projects\DickBot\src\DickBot.UseCases\obj\Debug\net9.0\DickBot.UseCases.pdb
+D:\Pet-projects\DickBot\src\DickBot.UseCases\obj\Debug\net9.0\ref\DickBot.UseCases.dll

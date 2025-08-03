@@ -97,6 +97,9 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
+              "D:\\Pet-projects\\DickBot\\src\\DickBot.Core\\DickBot.Core.csproj": {
+                "projectPath": "D:\\Pet-projects\\DickBot\\src\\DickBot.Core\\DickBot.Core.csproj"
+              },
               "D:\\Pet-projects\\DickBot\\src\\DickBot.UseCases\\DickBot.UseCases.csproj": {
                 "projectPath": "D:\\Pet-projects\\DickBot\\src\\DickBot.UseCases\\DickBot.UseCases.csproj"
               }
@@ -118,6 +121,12 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
+          "dependencies": {
+            "Telegram.Bot": {
+              "target": "Package",
+              "version": "[22.6.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

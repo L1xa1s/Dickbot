@@ -7,6 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Telegram.Bot" Version="22.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DickBot.Core\DickBot.Core.csproj" />
     <ProjectReference Include="..\DickBot.UseCases\DickBot.UseCases.csproj" />
   </ItemGroup>
 

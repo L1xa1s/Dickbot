@@ -1,0 +1,17 @@
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\bin\Debug\net9.0\DickBot.Infrastructure.deps.json
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\bin\Debug\net9.0\DickBot.Infrastructure.dll
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\bin\Debug\net9.0\DickBot.Infrastructure.pdb
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\bin\Debug\net9.0\DickBot.Core.dll
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\bin\Debug\net9.0\DickBot.UseCases.dll
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\bin\Debug\net9.0\DickBot.Core.pdb
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\bin\Debug\net9.0\DickBot.UseCases.pdb
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\obj\Debug\net9.0\DickBot.Infrastructure.csproj.AssemblyReference.cache
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\obj\Debug\net9.0\DickBot.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\obj\Debug\net9.0\DickBot.Infrastructure.AssemblyInfoInputs.cache
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\obj\Debug\net9.0\DickBot.Infrastructure.AssemblyInfo.cs
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\obj\Debug\net9.0\DickBot.Infrastructure.csproj.CoreCompileInputs.cache
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\obj\Debug\net9.0\DickBot..6F53ABFC.Up2Date
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\obj\Debug\net9.0\DickBot.Infrastructure.dll
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\obj\Debug\net9.0\refint\DickBot.Infrastructure.dll
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\obj\Debug\net9.0\DickBot.Infrastructure.pdb
+D:\Pet-projects\DickBot\src\DickBot.Infrastructure\obj\Debug\net9.0\ref\DickBot.Infrastructure.dll
