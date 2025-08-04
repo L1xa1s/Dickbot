@@ -2,13 +2,14 @@
 using Telegram.Bot;
 using Telegram.Bot.Types;
 using DickBot.Core;
+using Telegram.Bot.Types.Enums;
 namespace DickBot.Infrastructure;
 
 public class DickCommand : ICommand
 {
-    private readonly UserRepository _user;
-    private readonly DickService _dickService;
-    public DickCommand(UserRepository user, DickService dickService)
+    private readonly IUserRepository _user;
+    private readonly IDickService _dickService;
+    public DickCommand(IUserRepository user, IDickService dickService)
     {
         _user = user;
         _dickService = dickService;
@@ -18,8 +19,9 @@ public class DickCommand : ICommand
 
     public async Task Execute(ITelegramBotClient client, Update update, CancellationToken token)
     {
-        if (update.Message?.From == null)
-            return;
+        if (update.Message?.Chat.Type == ChatType.Private ||
+            update.Message?.From is null) return;
+
         var userId = update.Message.From.Id;
         if(!await _user.ThisIdExist(userId))
         {

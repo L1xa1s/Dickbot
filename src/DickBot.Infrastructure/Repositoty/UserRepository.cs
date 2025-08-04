@@ -1,9 +1,10 @@
 ﻿using DickBot.Core;
+using DickBot.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
 namespace DickBot.Infrastructure;
 
-public class UserRepository
+public class UserRepository : IUserRepository
 {
     private readonly UserDbContext _context;
     public UserRepository(UserDbContext context)
@@ -15,7 +16,7 @@ public class UserRepository
         await _context.Users.AddAsync(user);
         await _context.SaveChangesAsync(cancellationToken);
     }
-    public async Task UpdateSize(long id,int size, CancellationToken cancellationToken)
+    public async Task UpdateSize(long id, int size, CancellationToken cancellationToken)
     {
         await _context.Users
             .Where(i => i.Id == id)

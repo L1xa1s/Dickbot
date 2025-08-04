@@ -2,7 +2,7 @@
 
 namespace DickBot.UseCases;
 
-public class DickService
+public class DickService : IDickService
 {
     //private readonly UserEntity _user;
     private readonly Random _random;
@@ -13,7 +13,7 @@ public class DickService
     }
     public int GenerateSize()
     {
-        return _random.Next(RangeDick.MIN, RangeDick.MAX+1);
+        return _random.Next(RangeDick.MIN, RangeDick.MAX + 1);
     }
     //public void SetSize()
     //{

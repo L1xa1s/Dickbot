@@ -1,8 +1,9 @@
+using DickBot.Core;
 using DickBot.Infrastructure;
 using DickBot.UseCases;
 using DickBot.Web;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
@@ -14,20 +15,20 @@ services.AddDbContext<UserDbContext>(options =>
 {
     options.UseNpgsql(configuration.GetConnectionString(nameof(UserDbContext)));
 });
-services.AddScoped<UserRepository>();
-services.AddScoped<DickService>();
+
+services.Configure<TelegramBotOptions>(configuration.GetSection(nameof(TelegramBotOptions)));
+
+services.AddScoped<IUserRepository, UserRepository>();
+services.AddScoped<IDickService, DickService>();
+
+services.AddTransient<ICommand, StartCommand>();
+services.AddTransient<ICommand, DickCommand>();
+
 services.AddSingleton<BotHost>(provider =>
 {
-    var config = provider.GetRequiredService<IConfiguration>();
-    var token = config["TelegramBot:Token"] ??
-        string.Empty;
-    var nameBot = config["TelegramBot:Name"] ??
-        string.Empty;
+    var options = provider.GetRequiredService<IOptions<TelegramBotOptions>>();
     var scopeFactory = provider.GetRequiredService<IServiceScopeFactory>();
-    using var scope = scopeFactory.CreateScope();
-    var userRepository = scope.ServiceProvider.GetRequiredService<UserRepository>();
-    var dickService = scope.ServiceProvider.GetRequiredService<DickService>();
-    return new BotHost(token, scopeFactory, nameBot, userRepository, dickService);
+    return new BotHost(options, scopeFactory);
 });
 
 var app = builder.Build();
