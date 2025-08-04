@@ -16,7 +16,7 @@ public class StartCommand : ICommand
     public bool CanExecute(Update update) =>
         (update.Message?.Text?.StartsWith("/start")) ?? false;
 
-    public Task Execute(ITelegramBotClient client, Update update, IServiceProvider serviceProvider, CancellationToken token)
+    public Task Execute(ITelegramBotClient client, Update update, CancellationToken token)
     {
         var inviteLink = $"https://t.me/{_nameBot}?startgroup=true";
         var inlineKeyboard = InlineKeyboardButton.WithUrl("Добавить бота в группу",inviteLink);
