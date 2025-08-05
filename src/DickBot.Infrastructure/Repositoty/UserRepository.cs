@@ -23,6 +23,22 @@ public class UserRepository : IUserRepository
                 .SetProperty(s => s.DickSize, s => s.DickSize + size),
                 cancellationToken);
     }
+    public async Task SetBan(long id, CancellationToken cancellationToken)
+    {
+        await _context.Users
+            .Where (i => i.Id == id)
+            .ExecuteUpdateAsync(x => x
+                .SetProperty(t => t.TimeBan, DateTime.UtcNow.AddHours(TimeInterval.HOURS)),
+                cancellationToken);
+    }
+    public async Task<DateTime?> GetBan(long id, CancellationToken cancellationToken)
+    {
+        return await _context.Users
+            .AsNoTracking()
+            .Where(i => i.Id == id)
+            .Select(t => t.TimeBan)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
     public async Task<int> GetDickSize(long id, CancellationToken cancellationToken)
     {
         return await _context.Users
