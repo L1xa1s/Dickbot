@@ -19,14 +19,15 @@ public class StartCommand : ICommand
 
     public async Task Execute(ITelegramBotClient client, Update update, CancellationToken token)
     {
+        if (update.Message is null) return;
         var inviteLink = $"https://t.me/{_botSettings.Name}?startgroup=true";
         var inlineKeyboard = InlineKeyboardButton.WithUrl("Добавить бота в группу",inviteLink);
 
         await client.SendMessage(
             chatId: update.Message.Chat.Id,
             text: Text.START_TEXT,
-            replyMarkup: update.Message?.Chat.Type == ChatType.Private ? inlineKeyboard : null,
-            parseMode: ParseMode.Markdown,
+            replyMarkup: update.Message.Chat.Type == ChatType.Private ? inlineKeyboard : null,
+            parseMode: ParseMode.Html,
             cancellationToken: token);
     }
 }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DickBot.Core")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c2c270434db58ed0bbaa60a2f4e93931f1ce9167")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cb6381a44a140d0c50ec8c16d055a2775da0a211")]
 [assembly: System.Reflection.AssemblyProductAttribute("DickBot.Core")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DickBot.Core")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,5 +1,4 @@
 ﻿using DickBot.Core;
-using DickBot.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
 namespace DickBot.Infrastructure;
@@ -32,10 +31,10 @@ public class UserRepository : IUserRepository
             .Select(s => s.DickSize)
             .FirstOrDefaultAsync(cancellationToken);
     }
-    public async Task<bool> ThisIdExist(long id)
+    public async Task<bool> ThisIdExist(long id, CancellationToken cancellationToken)
     {
         return await _context.Users
             .AsNoTracking()
-            .AnyAsync(i => i.Id == id);
+            .AnyAsync(i => i.Id == id, cancellationToken);
     }
 }
