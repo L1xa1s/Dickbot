@@ -10,4 +10,5 @@ public interface IUserRepository
     Task UpdateSize(long id, int size, CancellationToken cancellationToken);
     Task SetBan(long id, CancellationToken cancellationToken);
     Task<DateTime?> GetBan(long id, CancellationToken cancellationToken);
+    Task<UserEntity[]> GetGlobalTop(CancellationToken cancellationToken);
 }

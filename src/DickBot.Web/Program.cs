@@ -23,6 +23,7 @@ services.AddScoped<IDickService, DickService>();
 
 services.AddTransient<ICommand, StartCommand>();
 services.AddTransient<ICommand, DickCommand>();
+services.AddTransient<ICommand, GlobalTopCommand>();
 
 services.AddSingleton<BotHost>(provider =>
 {

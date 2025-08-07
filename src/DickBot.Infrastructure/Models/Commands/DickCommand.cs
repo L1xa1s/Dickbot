@@ -20,20 +20,18 @@ public class DickCommand : ICommand
 
     public async Task Execute(ITelegramBotClient client, Update update, CancellationToken token)
     {
-        if (update.Message?.Chat.Type == ChatType.Private ||
-            update.Message?.From is null) return;
-
-        var userId = update.Message.From.Id;
-        if(!await _user.ThisIdExist(userId, token))
+        var user = update.Message!.From!;
+        string link = $"[{user.FirstName}](tg://user?id={user.Id})";
+        if (!await _user.ThisIdExist(user.Id, token))
         {
-            await _user.Create(new UserEntity(userId), token);
+            await _user.Create(new UserEntity(user.Id), token);
         }
-        var ban = await _user.GetBan(userId, token);
+        var ban = await _user.GetBan(user.Id, token);
         await (DateTime.UtcNow >= ban || ban is null
-            ? UpdateDick(client, update, token, userId) 
-            : SendErrorMessage(client, update, token, userId));
+            ? UpdateDick(client, update, token, user.Id, link)
+            : SendErrorMessage(client, update, token, user.Id, link));
     }
-    private async Task UpdateDick(ITelegramBotClient client, Update update, CancellationToken token, long userId)
+    private async Task UpdateDick(ITelegramBotClient client, Update update, CancellationToken token, long userId, string link)
     {
         var randomSize = _dickService.GenerateSize();
 
@@ -43,16 +41,18 @@ public class DickCommand : ICommand
         await _user.SetBan(userId,token);
         await client.SendMessage(
             chatId: update.Message.Chat.Id,
-            text: $"Твой член {(randomSize < 0 ? "уменьшился" : "увеличился")} на {randomSize} см\n" +
+            text: $"{link}, твой член {(randomSize < 0 ? "уменьшился" : "увеличился")} на {randomSize} см\n" +
                   $"Теперь он равен {dickSize} см",
-            cancellationToken: token);
+            cancellationToken: token,
+            parseMode: ParseMode.Markdown);
     }
-    private async Task SendErrorMessage(ITelegramBotClient client, Update update, CancellationToken token, long userId)
+    private async Task SendErrorMessage(ITelegramBotClient client, Update update, CancellationToken token, long userId, string link)
     {
         var dickSize = await _user.GetDickSize(userId, token);
         await client.SendMessage(
             chatId: update.Message.Chat.Id,
-            text: $"Ты уже играл.\nСейчас твой писюн равен {dickSize}.\nСледующая попытка будет доступна завтра.",
-            cancellationToken: token);
+            text: $"{link}, ты уже играл.\nСейчас твой писюн равен {dickSize}.\nСледующая попытка будет доступна завтра.",
+            cancellationToken: token,
+            parseMode: ParseMode.Markdown);
     }
 }

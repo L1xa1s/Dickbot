@@ -53,4 +53,12 @@ public class UserRepository : IUserRepository
             .AsNoTracking()
             .AnyAsync(i => i.Id == id, cancellationToken);
     }
+    public async Task<UserEntity[]> GetGlobalTop(CancellationToken cancellationToken)
+    {
+        return await _context.Users
+            .AsNoTracking()
+            .OrderByDescending(x => x.Id)
+            .Take(10)
+            .ToArrayAsync(cancellationToken);
+    }
 }
