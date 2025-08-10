@@ -25,6 +25,8 @@ services.AddTransient<ICommand, StartCommand>();
 services.AddTransient<ICommand, DickCommand>();
 services.AddTransient<ICommand, GlobalTopCommand>();
 
+services.AddSingleton<ICommandErrorService, CommandErrorService>();
+services.AddSingleton<ICommandService, CommandService>();
 services.AddSingleton<BotHost>(provider =>
 {
     var options = provider.GetRequiredService<IOptions<TelegramBotOptions>>();

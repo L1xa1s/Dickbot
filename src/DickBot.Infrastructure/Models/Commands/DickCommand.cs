@@ -6,53 +6,39 @@ using Telegram.Bot.Types.Enums;
 
 namespace DickBot.Infrastructure;
 
-public class DickCommand : ICommand
+public class DickCommand(
+    IUserRepository user,
+    IDickService dickService,
+    ICommandErrorService errorService,
+    ICommandService commandService) : ICommand
 {
-    private readonly IUserRepository _user;
-    private readonly IDickService _dickService;
-    public DickCommand(IUserRepository user, IDickService dickService)
-    {
-        _user = user;
-        _dickService = dickService;
-    }
+    private readonly IUserRepository _user = user;
+    private readonly IDickService _dickService = dickService;
+    private readonly ICommandErrorService _commandErrorService = errorService;
+    private readonly ICommandService _commandService = commandService;
+
     public bool CanExecute(Update update) =>
         (update.Message?.Text?.StartsWith("/dick")) ?? false;
 
     public async Task Execute(ITelegramBotClient client, Update update, CancellationToken token)
     {
-        var user = update.Message!.From!;
-        string link = $"[{user.FirstName}](tg://user?id={user.Id})";
-        if (!await _user.ThisIdExist(user.Id, token))
+        var userInformation = update.Message!.From!;
+        string link = $"[{userInformation.FirstName}](tg://user?id={userInformation.Id})";
+        if (!await _user.ThisIdExist(userInformation.Id, token))
         {
-            await _user.Create(new UserEntity(user.Id), token);
+            await _user.Create(new UserEntity(userInformation.Id), token);
         }
-        var ban = await _user.GetBan(user.Id, token);
-        await (DateTime.UtcNow >= ban || ban is null
-            ? UpdateDick(client, update, token, user.Id, link)
-            : SendErrorMessage(client, update, token, user.Id, link));
-    }
-    private async Task UpdateDick(ITelegramBotClient client, Update update, CancellationToken token, long userId, string link)
-    {
-        var randomSize = _dickService.GenerateSize();
-
-        await _user.UpdateSize(userId, randomSize, token);
-
-        var dickSize = await _user.GetDickSize(userId, token);
-        await _user.SetBan(userId,token);
-        await client.SendMessage(
-            chatId: update.Message.Chat.Id,
-            text: $"{link}, твой член {(randomSize < 0 ? "уменьшился" : "увеличился")} на {randomSize} см\n" +
-                  $"Теперь он равен {dickSize} см",
-            cancellationToken: token,
-            parseMode: ParseMode.Markdown);
-    }
-    private async Task SendErrorMessage(ITelegramBotClient client, Update update, CancellationToken token, long userId, string link)
-    {
-        var dickSize = await _user.GetDickSize(userId, token);
-        await client.SendMessage(
-            chatId: update.Message.Chat.Id,
-            text: $"{link}, ты уже играл.\nСейчас твой писюн равен {dickSize}.\nСледующая попытка будет доступна завтра.",
-            cancellationToken: token,
-            parseMode: ParseMode.Markdown);
+        var ban = await _user.GetBan(userInformation.Id, token);
+        if (DateTime.UtcNow >= ban || ban is null)
+        {
+            var randomSize = await _commandService.UpdateDick(client,update,userInformation.Id,_user,_dickService,token);
+            var dickSize = await _user.GetDickSize(userInformation.Id, token);
+            await _commandService.SendUpdateMessage(client, update, link, dickSize, randomSize, token);
+        }
+        else
+        {
+            var dickSize = await _user.GetDickSize(userInformation.Id, token);
+            await _commandErrorService.NextAttemptTomorrow(client, update, link, dickSize, token);
+        }
     }
 }

@@ -1,14 +1,17 @@
-﻿using DickBot.Core;
-using System.Text;
-using Telegram.Bot;
+﻿using Telegram.Bot;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 
 namespace DickBot.Infrastructure;
 
-public class GlobalTopCommand(IUserRepository user) : ICommand
+public class GlobalTopCommand(
+    IUserRepository user, 
+    ICommandErrorService commandErrorService, 
+    ICommandService commandService) : ICommand
 {
     private readonly IUserRepository _user = user;
+    private readonly ICommandErrorService _commandErrorService = commandErrorService;
+    private readonly ICommandService _commandService = commandService;
 
     public bool CanExecute(Update update) =>
         (update.Message?.Text?.StartsWith("/global_top")) ?? false;
@@ -17,29 +20,15 @@ public class GlobalTopCommand(IUserRepository user) : ICommand
     {
         if(update.Message!.Chat!.Type != ChatType.Private)
         {
-            await client.SendMessage(
-                chatId: update.Message.Chat.Id,
-                text: Text.ERROR_TEXT_COMMAND_AVAILABLE_PRIVATE_MESSAGES,
-                replyParameters: update.Message.MessageId,
-                cancellationToken: token);
+            await _commandErrorService.PrivateMessages(client, update, token);
             return;
         }
         var globalTop = await _user.GetGlobalTop(token);
 
         await client.SendMessage(
             chatId: update.Message.Chat.Id,
-            text: await CreateTopList(client, globalTop, token),
+            text: await _commandService.CreateTop10List(client, globalTop, token),
             parseMode: ParseMode.Markdown,
             cancellationToken: token);
-    }
-    private static async Task<string> CreateTopList(ITelegramBotClient client, UserEntity[] array, CancellationToken token)
-    {
-        var topList = new StringBuilder();
-        for (int i = 0; i < array.Length; i++)
-        {
-            var chat = await client.GetChat(array[i].Id, token);
-            topList.AppendLine($"{i + 1} | {chat.FirstName} — {array[i].DickSize} см");
-        }
-        return topList.ToString();
     }
 }
