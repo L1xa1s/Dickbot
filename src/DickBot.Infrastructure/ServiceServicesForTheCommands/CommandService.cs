@@ -15,7 +15,7 @@ public class CommandService : ICommandService
         for (int i = 0; i < (array.Length < 10 ? array.Length : 10); i++)
         {
             var chat = await client.GetChat(array[i].Id, token);
-            topList.AppendLine($"{i + 1} | {chat.FirstName} — {array[i].DickSize} {Text.MEASUREMENT_SYSTEM}");
+            topList.AppendLine($"{i + 1} | {chat.FirstName} — {array[i].DickSize} {Sentence.MEASUREMENT_SYSTEM}");
         }
         return topList.ToString();
     }
@@ -33,8 +33,8 @@ public class CommandService : ICommandService
     {
         await client.SendMessage(
             chatId: update.Message!.Chat.Id,
-            text: $"{link}, твой член {(randomSize < 0 ? "уменьшился" : "увеличился")} на {randomSize} {Text.MEASUREMENT_SYSTEM}\n" +
-                  $"Теперь он равен {dickSize} {Text.MEASUREMENT_SYSTEM}",
+            text: $"{link}, твой член {(randomSize < 0 ? "уменьшился" : "увеличился")} на {randomSize} {Sentence.MEASUREMENT_SYSTEM}\n" +
+                  $"Теперь он равен {dickSize} {Sentence.MEASUREMENT_SYSTEM}",
             cancellationToken: token,
             parseMode: ParseMode.Markdown);
     }

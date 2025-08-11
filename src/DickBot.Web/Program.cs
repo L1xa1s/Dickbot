@@ -24,8 +24,10 @@ services.AddScoped<IDickService, DickService>();
 services.AddTransient<ICommand, StartCommand>();
 services.AddTransient<ICommand, DickCommand>();
 services.AddTransient<ICommand, GlobalTopCommand>();
+services.AddTransient<ICommand, GroupTopCommand>();
 
 services.AddSingleton<ICommandErrorService, CommandErrorService>();
+services.AddSingleton<ILinkInlineKeyboardButton, LinkInlineKeyboardButton>();
 services.AddSingleton<ICommandService, CommandService>();
 services.AddSingleton<BotHost>(provider =>
 {

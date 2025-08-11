@@ -22,6 +22,11 @@ public class DickCommand(
 
     public async Task Execute(ITelegramBotClient client, Update update, CancellationToken token)
     {
+        if(update.Message!.Chat!.Type != ChatType.Group)
+        {
+            await _commandErrorService.Groups(client, update, token);
+            return;
+        }
         var userInformation = update.Message!.From!;
         string link = $"[{userInformation.FirstName}](tg://user?id={userInformation.Id})";
         if (!await _user.ThisIdExist(userInformation.Id, token))
