@@ -25,18 +25,21 @@ namespace DickBot.Infrastructure.Migrations
             modelBuilder.Entity("DickBot.Core.UserEntity", b =>
                 {
                     b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("bigint");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+                    b.Property<long>("ChatId")
+                        .HasColumnType("bigint");
 
                     b.Property<int>("DickSize")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime>("TimeBan")
                         .HasColumnType("timestamp with time zone");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id", "ChatId");
 
                     b.ToTable("Users");
                 });

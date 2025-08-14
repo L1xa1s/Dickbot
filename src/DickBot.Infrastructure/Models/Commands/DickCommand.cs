@@ -27,22 +27,23 @@ public class DickCommand(
             await _commandErrorService.Groups(client, update, token);
             return;
         }
+        var chatInformation = update.Message.Chat;
         var userInformation = update.Message!.From!;
         string link = $"[{userInformation.FirstName}](tg://user?id={userInformation.Id})";
-        if (!await _user.ThisIdExist(userInformation.Id, token))
+        if (!await _user.ThisIdExist(userInformation.Id, chatInformation.Id, token))
         {
-            await _user.Create(new UserEntity(userInformation.Id), token);
+            await _user.Create(new UserEntity(userInformation.Id, chatInformation.Id), token);
         }
-        var ban = await _user.GetBan(userInformation.Id, token);
-        if (DateTime.UtcNow >= ban || ban is null)
+        var ban = await _user.GetBan(userInformation.Id, chatInformation.Id ,token);
+        if (DateTime.UtcNow >= ban)
         {
-            var randomSize = await _commandService.UpdateDick(client,update,userInformation.Id,_user,_dickService,token);
-            var dickSize = await _user.GetDickSize(userInformation.Id, token);
-            await _commandService.SendUpdateMessage(client, update, link, dickSize, randomSize, token);
+            var randomSize = await _commandService.UpdateDick(client,update,userInformation.Id,chatInformation.Id,token,_dickService,_user);
+            var dickSize = await _user.GetDickSize(userInformation.Id, chatInformation.Id, token);
+            await _commandService.SendUpdateMessage(client, update, link,chatInformation.Id, dickSize, randomSize, token, _dickService,_user);
         }
         else
         {
-            var dickSize = await _user.GetDickSize(userInformation.Id, token);
+            var dickSize = await _user.GetDickSize(userInformation.Id, chatInformation.Id, token);
             await _commandErrorService.NextAttemptTomorrow(client, update, link, dickSize, token);
         }
     }

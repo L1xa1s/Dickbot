@@ -23,7 +23,7 @@ public class GlobalTopCommand(
             await _commandErrorService.PrivateMessages(client, update, token);
             return;
         }
-        var globalTop = await _user.GetGlobalTop(token);
+        var globalTop = await _user.GetTopArray(token);
 
         await client.SendMessage(
             chatId: update.Message.Chat.Id,

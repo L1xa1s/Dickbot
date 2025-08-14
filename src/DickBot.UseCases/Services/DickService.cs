@@ -13,4 +13,8 @@ public class DickService : IDickService
     {
         return _random.Next(RangeDick.MIN, RangeDick.MAX + 1);
     }
+    public int GetMemberPosition(int dickSize, UserEntity[] array)
+    {
+        return array.BinarySearchDescUserEntity(dickSize) + 1;
+    }
 }

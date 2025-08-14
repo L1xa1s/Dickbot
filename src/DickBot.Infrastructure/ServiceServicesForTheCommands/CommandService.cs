@@ -9,6 +9,8 @@ namespace DickBot.Infrastructure;
 
 public class CommandService : ICommandService
 {
+    //private readonly IUserRepository _user = user;
+    //private readonly IDickService _dickService = dickService;
     public async Task<string> CreateTop10List(ITelegramBotClient client, UserEntity[] array, CancellationToken token)
     {
         var topList = new StringBuilder();
@@ -19,22 +21,28 @@ public class CommandService : ICommandService
         }
         return topList.ToString();
     }
-
-    public async Task<int> UpdateDick(ITelegramBotClient client, Update update, long userId, IUserRepository user, IDickService dickService, CancellationToken token)
+    private async Task<int> GetUserDickRank(CancellationToken token, long chatId, int dickSize, IDickService _dickService, IUserRepository _user)
     {
-        var randomSize = dickService.GenerateSize();
+        var array = await _user.GetGroupMembers(chatId, token);
+        return _dickService.GetMemberPosition(dickSize, array);
+    }
 
-        await user.UpdateSize(userId, randomSize, token);
+    public async Task<int> UpdateDick(ITelegramBotClient client, Update update, long userId, long chatId, CancellationToken token, IDickService _dickService, IUserRepository _user)
+    {
+        var randomSize = _dickService.GenerateSize();
 
-        await user.SetBan(userId, token);
+        await _user.UpdateSize(userId, chatId, randomSize, token);
+
+        await _user.SetBan(userId, chatId, token);
         return randomSize;
     }
-    public async Task SendUpdateMessage(ITelegramBotClient client, Update update, string link, int dickSize, int randomSize, CancellationToken token)
+    public async Task SendUpdateMessage(ITelegramBotClient client, Update update, string link, long chatId, int dickSize, int randomSize, CancellationToken token, IDickService _dickService, IUserRepository _user)
     {
         await client.SendMessage(
             chatId: update.Message!.Chat.Id,
             text: $"{link}, твой член {(randomSize < 0 ? "уменьшился" : "увеличился")} на {randomSize} {Sentence.MEASUREMENT_SYSTEM}\n" +
-                  $"Теперь он равен {dickSize} {Sentence.MEASUREMENT_SYSTEM}",
+                  $"Теперь он равен {dickSize} {Sentence.MEASUREMENT_SYSTEM}\n" +
+                  $"Ты занимаешь {await GetUserDickRank(token,chatId,dickSize, _dickService,_user)} место в группе!",
             cancellationToken: token,
             parseMode: ParseMode.Markdown);
     }
