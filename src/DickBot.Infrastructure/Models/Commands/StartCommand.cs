@@ -1,23 +1,16 @@
-﻿using DickBot.Core;
-using Telegram.Bot;
+﻿using Telegram.Bot;
 using Telegram.Bot.Types;
-using Telegram.Bot.Types.Enums;
 
 namespace DickBot.Infrastructure;
 
-public class StartCommand(ILinkInlineKeyboardButton inlineKeyboard) : ICommand
+public class StartCommand(ICommandService commandService) : ICommand
 {
-    private readonly ILinkInlineKeyboardButton _inlineKeyboard = inlineKeyboard;
+    private readonly ICommandService _commandService = commandService;
     public bool CanExecute(Update update) =>
         (update.Message?.Text?.StartsWith("/start")) ?? false;
 
     public async Task Execute(ITelegramBotClient client, Update update, CancellationToken token)
     {
-        await client.SendMessage(
-            chatId: update.Message!.Chat.Id,
-            text: TextCommands.START_COMMAND_TEXT,
-            replyMarkup: update.Message.Chat.Type == ChatType.Private ? _inlineKeyboard.Get() : null,
-            parseMode: ParseMode.Html,
-            cancellationToken: token);
+        await _commandService.SendStartMessage(client,update,token);
     }
 }

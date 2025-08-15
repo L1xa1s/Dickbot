@@ -5,11 +5,9 @@ using Telegram.Bot.Types.Enums;
 namespace DickBot.Infrastructure;
 
 public class GlobalTopCommand(
-    IUserRepository user, 
     ICommandErrorService commandErrorService, 
     ICommandService commandService) : ICommand
 {
-    private readonly IUserRepository _user = user;
     private readonly ICommandErrorService _commandErrorService = commandErrorService;
     private readonly ICommandService _commandService = commandService;
 
@@ -23,12 +21,6 @@ public class GlobalTopCommand(
             await _commandErrorService.PrivateMessages(client, update, token);
             return;
         }
-        var globalTop = await _user.GetTopArray(token);
-
-        await client.SendMessage(
-            chatId: update.Message.Chat.Id,
-            text: await _commandService.CreateTop10List(client, globalTop, token),
-            parseMode: ParseMode.Markdown,
-            cancellationToken: token);
+        await _commandService.SendGlobalTopMessage(client, update, token);
     }
 }

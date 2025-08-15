@@ -1,8 +1,6 @@
-﻿using System.Runtime.CompilerServices;
+﻿namespace DickBot.Core;
 
-namespace DickBot.Core;
-
-public static class ArrayExtenstions
+public static class ArrayExtensions
 {
     public static int BinarySearchDescUserEntity(this UserEntity[] array, int target)
     {

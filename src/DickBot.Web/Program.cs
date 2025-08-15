@@ -28,7 +28,7 @@ services.AddTransient<ICommand, GroupTopCommand>();
 
 services.AddSingleton<ICommandErrorService, CommandErrorService>();
 services.AddSingleton<ILinkInlineKeyboardButton, LinkInlineKeyboardButton>();
-services.AddSingleton<ICommandService, CommandService>();
+services.AddScoped<ICommandService, CommandService>();
 services.AddSingleton<BotHost>(provider =>
 {
     var options = provider.GetRequiredService<IOptions<TelegramBotOptions>>();
