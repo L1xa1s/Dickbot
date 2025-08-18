@@ -7,15 +7,16 @@ namespace DickBot.Infrastructure;
 
 public class DickCommand(
     ICommandErrorService errorService,
-    ICommandService commandService) : ICommand
+    ICommandService commandService) : CommandBase
 {
     private readonly ICommandErrorService _commandErrorService = errorService;
     private readonly ICommandService _commandService = commandService;
 
-    public bool CanExecute(Update update) =>
-        (update.Message?.Text?.StartsWith(CommandName.DICK_COMMAND)) ?? false;
+    public override string Name => CommandName.DICK_COMMAND;
 
-    public async Task Execute(ITelegramBotClient client, Update update, CancellationToken token)
+    public override string Description => CommandDescription.DICK_DESCRIPTION;
+
+    public override async Task Execute(ITelegramBotClient client, Update update, CancellationToken token)
     {
         if(update.Message!.Chat!.Type != ChatType.Group)
         {
