@@ -1,4 +1,5 @@
-﻿using Telegram.Bot;
+﻿using DickBot.Core;
+using Telegram.Bot;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.Enums;
 
@@ -12,7 +13,7 @@ public class DickCommand(
     private readonly ICommandService _commandService = commandService;
 
     public bool CanExecute(Update update) =>
-        (update.Message?.Text?.StartsWith("/dick")) ?? false;
+        (update.Message?.Text?.StartsWith(CommandName.DICK_COMMAND)) ?? false;
 
     public async Task Execute(ITelegramBotClient client, Update update, CancellationToken token)
     {

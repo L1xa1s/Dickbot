@@ -3,6 +3,7 @@ using Telegram.Bot.Types;
 using DickBot.Infrastructure;
 using DickBot.Core;
 using Microsoft.Extensions.Options;
+using System.Threading.Tasks;
 
 namespace DickBot.Web;
 
@@ -17,8 +18,20 @@ public class BotHost
         _scopeFactory = scopeFactory;
     }
 
-    public void Start() => _bot.StartReceiving(UpdateHandler, ErrorHandler);
-
+    public async Task Start()
+    {
+        _bot.StartReceiving(UpdateHandler, ErrorHandler);
+        await RegisterCommands();
+    }
+    private async Task RegisterCommands()
+    {
+        var commands = new List<BotCommand>
+        {
+            new BotCommand { Command = CommandName.START_COMMAND, Description = CommandDescription.START_DESCRIPTION },
+            // Добавьте остальные команды здесь
+        };
+        await _bot.SetMyCommands(commands);
+    }
     private async Task UpdateHandler(ITelegramBotClient client, Update update, CancellationToken token)
     {
         using var scope = _scopeFactory.CreateScope();

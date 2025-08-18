@@ -20,6 +20,34 @@ services.Configure<TelegramBotOptions>(configuration.GetSection(nameof(TelegramB
 
 services.AddScoped<IUserRepository, UserRepository>();
 services.AddScoped<IDickService, DickService>();
+services
+    .AddScoped<UserExistenceHandler>()
+    .AddScoped<UpdateDickHandler>()
+    .AddScoped<SendUpdateMessageHandler>()
+    .AddScoped<NextAttemptTomorrowMessageHandler>();
+
+services.AddScoped<BanCheckHandler>(provider =>
+{
+    var userRepo = provider.GetRequiredService<IUserRepository>();
+
+    // Сначала получаем оба обработчика
+    var updateDickHandler = provider.GetRequiredService<UpdateDickHandler>();
+    var sendUpdateHandler = provider.GetRequiredService<SendUpdateMessageHandler>();
+
+    // Вручную связываем их в цепочку
+    updateDickHandler.SetNext(sendUpdateHandler);
+
+    var bannedHandler = provider.GetRequiredService<NextAttemptTomorrowMessageHandler>();
+
+    return new BanCheckHandler(userRepo, updateDickHandler, bannedHandler);
+});
+
+services.AddScoped<ICommandService, CommandService>();
+services.AddScoped<DickUpdateHandler>(provider =>
+{
+    return provider.GetRequiredService<UserExistenceHandler>()
+        .SetNext(provider.GetRequiredService<BanCheckHandler>());
+});
 
 services.AddTransient<ICommand, StartCommand>();
 services.AddTransient<ICommand, DickCommand>();
@@ -28,7 +56,6 @@ services.AddTransient<ICommand, GroupTopCommand>();
 
 services.AddSingleton<ICommandErrorService, CommandErrorService>();
 services.AddSingleton<ILinkInlineKeyboardButton, LinkInlineKeyboardButton>();
-services.AddScoped<ICommandService, CommandService>();
 services.AddSingleton<BotHost>(provider =>
 {
     var options = provider.GetRequiredService<IOptions<TelegramBotOptions>>();
