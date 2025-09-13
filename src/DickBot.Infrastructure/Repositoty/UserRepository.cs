@@ -57,7 +57,7 @@ public class UserRepository : IUserRepository
     {
         return await _context.Users
             .AsNoTracking()
-            .Where(x => chatId == null || x.ChatId == chatId)
+            .Where(x => (chatId == null || x.ChatId == chatId) && x.IsActive)
             .OrderByDescending(x => x.DickSize)
             .Take(10)
             .ToArrayAsync(cancellationToken);
@@ -66,8 +66,41 @@ public class UserRepository : IUserRepository
     {
         return await _context.Users
             .AsNoTracking()
-            .Where(x => x.ChatId == chatId)
+            .Where(x => x.ChatId == chatId && x.IsActive)
             .OrderByDescending(x => x.DickSize)
             .ToArrayAsync();
+    }
+    public async Task<UserEntity[]> GetActiveUsers(CancellationToken cancellationToken)
+    {
+        return await _context.Users
+            .AsNoTracking()
+            .Where(x => x.IsActive)
+            .ToArrayAsync(cancellationToken);
+    }
+    public async Task<(long Id, long ChatId)[]> GetIdsNonActiveUsersOver6Months(CancellationToken cancellationToken)
+    {
+        var result = await _context.Users
+            .AsNoTracking()
+            .Where(x => !x.IsActive && x.LeftTime <= DateTime.UtcNow.AddMonths(-6))
+            .Select(x => new { x.Id, x.ChatId })
+            .ToArrayAsync(cancellationToken);
+
+        return result.Select(x => (x.Id, x.ChatId)).ToArray();
+    }
+
+    public async Task SaveEditingUser(UserEntity user,CancellationToken cancellationToken)
+    {
+        _context.Users.Update(user);
+        await _context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task DeleteNonActiveUsers(IList<(long Id, long ChatId)> usersIds, CancellationToken cancellationToken)
+    {
+        var ids = usersIds.Select(x => x.Id).ToList();
+        var chatIds = usersIds.Select(x => x.ChatId).ToList();
+
+        await _context.Users
+            .Where(u => ids.Contains(u.Id) && chatIds.Contains(u.ChatId))
+            .ExecuteDeleteAsync(cancellationToken);
     }
 }

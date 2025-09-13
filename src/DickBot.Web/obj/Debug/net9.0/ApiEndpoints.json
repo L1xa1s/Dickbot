@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "ContainingType": "DickBot.Web.UserVerificationController",
+    "Method": "Start",
+    "RelativePath": "api/UserVerification",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

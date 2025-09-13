@@ -2,13 +2,18 @@ using DickBot.Core;
 using DickBot.Infrastructure;
 using DickBot.UseCases;
 using DickBot.Web;
+using Hangfire;
+using Hangfire.PostgreSql;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Telegram.Bot;
 
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
 var configuration = builder.Configuration;
 
+services.AddHangfire(h => h.UsePostgreSqlStorage(p => p.UseNpgsqlConnection(configuration.GetConnectionString(nameof(PostgreSqlBootstrapperOptions)))));
+services.AddHangfireServer();
 services.AddControllers();
 services.AddOpenApi();
 services.AddDbContext<UserDbContext>(options =>
@@ -20,8 +25,15 @@ services.Configure<TelegramBotOptions>(configuration.GetSection(nameof(TelegramB
 
 services.AddScoped<IUserRepository, UserRepository>();
 services.AddScoped<IDickService, DickService>();
+services.AddScoped<UserExistenceHandler>(provider =>
+{
+    var userRepo = provider.GetRequiredService<IUserRepository>();
+    var banCheck = provider.GetRequiredService<BanCheckHandler>();
+    var userExistence = new UserExistenceHandler(userRepo);
+    userExistence.SetNext(banCheck);
+    return userExistence;
+});
 services
-    .AddScoped<UserExistenceHandler>()
     .AddScoped<UpdateDickHandler>()
     .AddScoped<SendUpdateMessageHandler>()
     .AddScoped<NextAttemptTomorrowMessageHandler>();
@@ -41,12 +53,11 @@ services.AddScoped<BanCheckHandler>(provider =>
 
     return new BanCheckHandler(userRepo, updateDickHandler, bannedHandler);
 });
-
+services.AddScoped<ChatMembersChecker>();
 services.AddScoped<ICommandService, CommandService>();
 services.AddScoped<DickUpdateHandler>(provider =>
 {
-    return provider.GetRequiredService<UserExistenceHandler>()
-        .SetNext(provider.GetRequiredService<BanCheckHandler>());
+    return provider.GetRequiredService<UserExistenceHandler>();
 });
 
 services.AddTransient<CommandBase, StartCommand>();
@@ -54,6 +65,8 @@ services.AddTransient<CommandBase, DickCommand>();
 services.AddTransient<CommandBase, GlobalTopCommand>();
 services.AddTransient<CommandBase, GroupTopCommand>();
 
+services.AddSingleton<ITelegramBotClient>(_ =>
+    new TelegramBotClient(configuration["TelegramBotOptions:Token"]));
 services.AddSingleton<ICommandErrorService, CommandErrorService>();
 services.AddSingleton<ILinkInlineKeyboardButton, LinkInlineKeyboardButton>();
 services.AddSingleton<BotHost>(provider =>
@@ -78,8 +91,11 @@ app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.UseHangfireDashboard();
 app.MapControllers();
 
 await app.StartTelegramBot();
+app.ToggleUsersActive();
+app.DeleteNonActiveUsers();
 
 await app.RunAsync();

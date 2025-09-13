@@ -17,8 +17,4 @@
     <ProjectReference Include="..\DickBot.UseCases\DickBot.UseCases.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="ChainOfResponsibility\" />
-  </ItemGroup>
-
 </Project>

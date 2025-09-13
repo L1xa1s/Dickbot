@@ -36,6 +36,9 @@ namespace DickBot.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
+                    b.Property<DateTime?>("LeftTime")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<DateTime>("TimeBan")
                         .HasColumnType("timestamp with time zone");
 

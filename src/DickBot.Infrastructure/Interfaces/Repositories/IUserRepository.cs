@@ -12,4 +12,8 @@ public interface IUserRepository
     Task<DateTime> GetBan(long id, long chatId, CancellationToken cancellationToken);
     Task<UserEntity[]> GetTopArray(CancellationToken cancellationToken, long? chatId = null);
     Task<UserEntity[]> GetGroupMembers(long chatId, CancellationToken cancellationToken);
+    Task<UserEntity[]> GetActiveUsers(CancellationToken cancellationToken);
+    Task<(long Id, long ChatId)[]> GetIdsNonActiveUsersOver6Months(CancellationToken cancellationToken);
+    Task DeleteNonActiveUsers(IList<(long Id, long ChatId)> usersIds, CancellationToken cancellationToken);
+    Task SaveEditingUser(UserEntity user,CancellationToken cancellationToken);
 }
