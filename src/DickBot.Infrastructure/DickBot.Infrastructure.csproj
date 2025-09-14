@@ -17,4 +17,8 @@
     <ProjectReference Include="..\DickBot.UseCases\DickBot.UseCases.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Migrations\" />
+  </ItemGroup>
+
 </Project>

@@ -42,11 +42,9 @@ services.AddScoped<BanCheckHandler>(provider =>
 {
     var userRepo = provider.GetRequiredService<IUserRepository>();
 
-    // Сначала получаем оба обработчика
     var updateDickHandler = provider.GetRequiredService<UpdateDickHandler>();
     var sendUpdateHandler = provider.GetRequiredService<SendUpdateMessageHandler>();
 
-    // Вручную связываем их в цепочку
     updateDickHandler.SetNext(sendUpdateHandler);
 
     var bannedHandler = provider.GetRequiredService<NextAttemptTomorrowMessageHandler>();
@@ -65,8 +63,11 @@ services.AddTransient<CommandBase, DickCommand>();
 services.AddTransient<CommandBase, GlobalTopCommand>();
 services.AddTransient<CommandBase, GroupTopCommand>();
 
-services.AddSingleton<ITelegramBotClient>(_ =>
-    new TelegramBotClient(configuration["TelegramBotOptions:Token"]));
+services.AddSingleton<ITelegramBotClient>(serviceProvider =>
+{
+    var options = serviceProvider.GetRequiredService<IOptions<TelegramBotOptions>>().Value;
+    return new TelegramBotClient(options.Token);
+});
 services.AddSingleton<ICommandErrorService, CommandErrorService>();
 services.AddSingleton<ILinkInlineKeyboardButton, LinkInlineKeyboardButton>();
 services.AddSingleton<BotHost>(provider =>

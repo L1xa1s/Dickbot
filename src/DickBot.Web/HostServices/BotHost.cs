@@ -46,7 +46,6 @@ public class BotHost
 
     private static Task ErrorHandler(ITelegramBotClient client, Exception ex, CancellationToken token)
     {
-        Console.WriteLine($"Ошибка: {ex.Message}");
         return Task.CompletedTask;
     }
 }

@@ -46,9 +46,8 @@ public class ChatMembersChecker
                 user.SetLeftTime();
                 await _user.SaveEditingUser(user, ct);
             }
-            catch (Exception ex)
+            catch
             {
-                //Console.WriteLine($"Ошибка при обработке пользователя {user.Id}: {ex.Message}");
                 user.ToggleActive();
                 user.SetLeftTime();
                 await _user.SaveEditingUser(user, ct);

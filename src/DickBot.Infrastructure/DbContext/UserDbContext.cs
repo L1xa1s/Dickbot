@@ -9,6 +9,6 @@ public class UserDbContext(DbContextOptions<UserDbContext> options)
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfiguration(new UserConfiguration());
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(UserDbContext).Assembly);
     }
 }

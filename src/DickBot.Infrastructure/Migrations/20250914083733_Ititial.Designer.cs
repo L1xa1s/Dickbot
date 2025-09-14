@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace DickBot.Infrastructure.Migrations
 {
     [DbContext(typeof(UserDbContext))]
-    [Migration("20250913072612_AddLeftTimeUser")]
-    partial class AddLeftTimeUser
+    [Migration("20250914083733_Ititial")]
+    partial class Ititial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

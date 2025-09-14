@@ -2,10 +2,10 @@
 
 public static class ArrayExtensions
 {
-    public static int BinarySearchDescUserEntity(this UserEntity[] array, int target)
+    public static int BinarySearchDescUserEntity(this IReadOnlyList<UserEntity> array, int target)
     {
         int left = 0;
-        int right = array.Length - 1;
+        int right = array.Count - 1;
 
         while (left <= right)
         {
@@ -13,12 +13,12 @@ public static class ArrayExtensions
 
             if (array[mid].DickSize == target)
                 return mid;
-            else if (array[mid].DickSize > target) // Убывающий порядок: если текущий > цели, идём вправо
+            else if (array[mid].DickSize > target)
                 left = mid + 1;
             else
                 right = mid - 1;
         }
 
-        return -1; // Не найдено
+        return -1;
     }
 }
