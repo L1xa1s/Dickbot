@@ -1,1 +1,7 @@
 .vs
+appsettings.Production.json
+.env 
+.env.*
+*.env
+secrets/
+docker-compose.override.yml

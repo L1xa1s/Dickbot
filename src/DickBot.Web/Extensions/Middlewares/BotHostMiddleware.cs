@@ -2,7 +2,7 @@
 
 public static class BotHostMiddleware
 {
-    public static async Task<IApplicationBuilder> StartTelegramBot(this IApplicationBuilder app)
+    public static async Task<IApplicationBuilder> LaunchTelegramBotAsync(this IApplicationBuilder app)
     {
         var botHost = app.ApplicationServices.GetRequiredService<BotHost>();
         await botHost.Start();

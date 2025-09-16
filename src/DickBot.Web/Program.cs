@@ -57,7 +57,6 @@ services.AddScoped<DickUpdateHandler>(provider =>
 {
     return provider.GetRequiredService<UserExistenceHandler>();
 });
-
 services.AddTransient<CommandBase, StartCommand>();
 services.AddTransient<CommandBase, DickCommand>();
 services.AddTransient<CommandBase, GlobalTopCommand>();
@@ -78,7 +77,6 @@ services.AddSingleton<BotHost>(provider =>
 });
 
 var app = builder.Build();
-
 app.UseDeveloperExceptionPage();
 
 app.UseHttpsRedirection();
@@ -95,7 +93,8 @@ app.UseAuthorization();
 app.UseHangfireDashboard();
 app.MapControllers();
 
-await app.StartTelegramBot();
+await app.MigrateDatabaseAsync();
+await app.LaunchTelegramBotAsync();
 app.ToggleUsersActive();
 app.DeleteNonActiveUsers();
 

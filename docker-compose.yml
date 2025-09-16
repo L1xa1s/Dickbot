@@ -1,0 +1,35 @@
+﻿services:
+  dick_bot:
+    build:
+        context: .
+        dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+    - ASPNETCORE_ENVIRONMENT=Production
+    - ConnectionStrings__UserDbContext=Host=db;Port=5432;Database=dickDb;Username=postgres;Password=${DB_PASSWORD}
+    - ConnectionStrings__PostgreSqlBootstrapperOptions=Host=db;Port=5432;Database=dickDbBackgroundJobs;Username=postgres;Password=${DB_PASSWORD}
+    - TelegramBotOptions__Token=${TELEGRAM_BOT_TOKEN}
+    env_file:
+      - .env 
+    container_name: dick-bot-container
+    depends_on:
+      - db
+    networks:
+      - internal_network
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_MULTIPLE_DATABASES: dickDb,dickDbBackgroundJobs
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init_multiple.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - internal_network
+networks:
+  internal_network:
+    driver: bridge
+volumes:
+  postgres_data:
